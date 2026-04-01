@@ -1,6 +1,8 @@
 # Video Editor Agent
 
-AI-powered trailer creation agent that orchestrates music generation, analysis, editing, and video assembly.
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) ![Python 3.10+](https://img.shields.io/badge/Python-3.10+-green.svg)
+
+Create video trailers automatically from raw footage. The Trailer Editor agent orchestrates music generation, audio analysis, and video assembly — you provide footage and a creative brief, it produces an edited trailer.
 
 ## Quick Start
 
@@ -29,7 +31,7 @@ cp .env.example .env
 │    Powered by Anthropic Claude or Google Gemini                         │
 ├─────────────────────────────────────────────────────────────────────────┤
 │  1. Music Generation  →  FAL/ElevenLabs API (instrumental tracks)       │
-│  2. Music Analysis    →  Essentia/Librosa (beats, segments, energy)     │
+│  2. Music Analysis    →  Essentia/Librosa (beats, segments, energy)      │
 │  3. Music Editing     →  Extract, splice, time-stretch                   │
 │  4. Shot Planning     →  Sync shots to music beats and energy curve     │
 │  5. Clip Generation   →  Content Agent or placeholder clips             │
@@ -51,9 +53,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 # Install music analysis (choose one)
-pip install essentia      # Recommended: better accuracy
+pip install essentia      # Recommended: Essentia (a C++ music analysis library) has better accuracy
 # OR
-pip install librosa       # Easier install, pure Python
+pip install librosa       # Librosa (a pure-Python audio analysis library) is easier to install
 
 # Optional: Install Content Agent for real footage generation
 # See https://github.com/davidmarchenko/content-agent for storyboard integration
@@ -274,95 +276,7 @@ The agent understands genre-specific trailer conventions:
 
 ## Services Overview
 
-### MusicGenerationService
-
-Generate instrumental tracks via FAL/ElevenLabs API.
-
-```python
-from video_editor.services import FalMusicGenerationService
-from video_editor.models import MusicGenerationRequest, MusicMood, MusicGenre
-
-service = FalMusicGenerationService(api_key="...", output_dir="./output")
-await service.connect()
-
-track = await service.generate(MusicGenerationRequest(
-    prompt="epic cinematic orchestral, building tension",
-    duration_ms=90000,
-    mood=MusicMood.EPIC,
-    genre=MusicGenre.ORCHESTRAL,
-))
-```
-
-### MusicAnalysisService
-
-Analyze audio for beats, tempo, segments, and energy.
-
-```python
-from video_editor.services import MusicAnalysisService
-
-analyzer = MusicAnalysisService()
-await analyzer.connect()
-
-analysis = await analyzer.analyze("track.mp3")
-print(f"Tempo: {analysis.tempo} BPM")
-print(f"Beats: {len(analysis.beats)}")
-print(f"Segments: {len(analysis.segments)}")
-```
-
-### MusicEditor
-
-Creative audio editing: extract, splice, stretch.
-
-```python
-from video_editor.services import MusicEditor
-
-editor = MusicEditor(output_dir="./output")
-
-# Extract a section
-section = await editor.extract_section("track.mp3", 30.0, 60.0)
-
-# Splice multiple sections with crossfades
-spliced = await editor.splice([
-    {"path": "track.mp3", "start": 0, "end": 15},
-    {"path": "track.mp3", "start": 45, "end": 75},
-], crossfade_ms=500)
-```
-
-### AudioMixer
-
-Professional audio processing and SFX.
-
-```python
-from video_editor.services import AudioMixer, SoundEffect
-
-mixer = AudioMixer(output_dir="./output")
-
-# Add a hit at a timestamp
-hit_path = await mixer.add_hit(10.5, intensity="heavy", tone="dark")
-
-# Mix SFX into a track
-mixed = await mixer.mix_sfx("track.mp3", [
-    {"type": "hit", "time": 10.5},
-    {"type": "whoosh", "time": 15.0},
-    {"type": "suckback", "time": 29.0},
-])
-```
-
-### ColorClipGenerator
-
-Generate placeholder video clips for preview/animatic mode.
-
-```python
-from video_editor.services import ColorClipGenerator, ColorClip
-
-generator = ColorClipGenerator(output_dir="./output")
-
-clip = await generator.generate(ColorClip(
-    color="#1a1a2e",
-    duration=3.0,
-    label="WIDE: City skyline at night",
-))
-```
+The agent is built on five core services: MusicGenerationService, MusicAnalysisService, MusicEditor, AudioMixer, and ColorClipGenerator. For detailed code examples and API usage for each service, see **[docs/api-reference.md](docs/api-reference.md)**.
 
 ## Dependencies
 
