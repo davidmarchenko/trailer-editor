@@ -158,7 +158,7 @@ class MyService:
 class ExternalAPIService:
     """Service that wraps an external API."""
 
-    def __init__(self, api_key: str, base_url: str = "https://api.example.com"):
+    def __init__(self, api_key: str, base_url: str = "https://api.my-service.example.com"):
         self._api_key = api_key
         self._base_url = base_url
         self._client: Optional[httpx.AsyncClient] = None

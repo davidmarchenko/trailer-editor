@@ -23,5 +23,5 @@ Place your music files here to use them easily with the --music flag.
 ./run.sh --music /path/to/my/track.mp3 "A sci-fi thriller"
 
 # And URLs
-./run.sh --music "https://example.com/music.mp3" "A sci-fi thriller"
+./run.sh --music "https://my-site.example.com/music.mp3" "A sci-fi thriller"
 ```

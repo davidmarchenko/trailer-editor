@@ -275,7 +275,7 @@ Use an existing music track instead of generating one.
 ./run.sh --music ./my-track.mp3 "Custom trailer"
 
 # URL (will be downloaded)
-./run.sh --music https://example.com/track.mp3 "Trailer"
+./run.sh --music https://my-site.example.com/track.mp3 "Trailer"
 ```
 
 The agent will:

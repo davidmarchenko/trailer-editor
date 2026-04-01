@@ -76,7 +76,7 @@ The agent will find `epic_theme.mp3` or `epic_theme.wav` in the samples folder.
 
 ```bash
 # Direct link to audio file
-./run.sh --preview --music "https://example.com/music/track.mp3" "Trailer"
+./run.sh --preview --music "https://my-site.example.com/music/track.mp3" "Trailer"
 ```
 
 The file will be downloaded to the output directory before processing.

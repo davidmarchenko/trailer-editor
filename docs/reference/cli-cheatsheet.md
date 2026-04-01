@@ -16,7 +16,7 @@ Quick reference for command line usage.
 ```bash
 --music "sample_name"                    # Use sample from samples/music/
 --music ./path/to/file.mp3               # Use local file
---music https://example.com/track.mp3    # Download from URL
+--music https://my-site.example.com/track.mp3  # Download from URL
 --mood epic                              # Set mood
 --genre orchestral                       # Set genre
 --music-only                             # Skip video, music only
